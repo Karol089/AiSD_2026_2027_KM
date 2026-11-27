@@ -8,9 +8,17 @@ namespace Zajecia_13_11_2026
 {
     internal class Drzewo
     {
+        private String name = "Example";
         private Wezel root;
         private int numElem = 0;
         private static int currElem = 0;
+
+        public Drzewo(String name, Wezel root)
+        {
+            this.name = name;
+            this.root = root;
+            this.numElem += 1;
+        }
 
         public Drzewo(Wezel root)
         {
@@ -18,8 +26,18 @@ namespace Zajecia_13_11_2026
             this.numElem += 1;
         }
 
+        public Drzewo(String name)
+        {
+            this.name = name;
+        }
+
         public Drzewo()
         {
+        }
+
+        public String getName()
+        {
+            return this.name;
         }
 
         public Wezel getRoot()
@@ -72,6 +90,25 @@ namespace Zajecia_13_11_2026
             addBST(new Wezel(value));
         }
 
+        public void rmBST(Wezel unwanted)
+        {
+            if(unwanted.getLeftChild() == null)
+            {
+                if(unwanted.getRightChild() == null)
+                {
+                    if(unwanted.getParent().getLeftChild() == unwanted)
+                    {
+                        unwanted.getParent().setLeftChild(null);
+                        return;
+                    }
+                    unwanted.getParent().setRightChild(null);
+                    unwanted.setParent(null);
+                    this.numElem -= 1;
+                    return;
+                }
+            }          
+        }
+
         public int[] toTab() // Do zrobienia: inOrder, postOrder
         {
             if (this.numElem < 1)
@@ -96,7 +133,6 @@ namespace Zajecia_13_11_2026
             {
                 preOrder(myElem.getRightChild(), target);
             }
-
         }
 
         public String giveInfo()

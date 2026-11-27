@@ -5,7 +5,7 @@ namespace Zajecia_13_11_2026
     public partial class Form1 : Form
     {
         private static readonly Regex illegalName = new Regex(@"\s+");
-        private static Dictionary<String, Drzewo> MyTrees = new Dictionary<String, Drzewo>();
+        private static List<Drzewo> MyTrees = new List<Drzewo>();
 
         public static String TrimName(String name)
         {
@@ -18,7 +18,8 @@ namespace Zajecia_13_11_2026
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            cbChooseTree.DataSource = MyTrees.Keys; // Nie działa, do dokończenia
+            cbChooseTree.DataSource = Form1.MyTrees; // Nie działa, do dokończenia
+            cbChooseTree.DisplayMember = "name";
         }
 
         private void btAddTree_Click(object sender, EventArgs e)
@@ -26,12 +27,12 @@ namespace Zajecia_13_11_2026
             String name = TrimName(tbAddTree.Text);
             if (!(name.Equals("")))
             {
-                MyTrees.Add(name, new Drzewo());
+                MyTrees.Add(new Drzewo(name));
                 rtbDisplay.Text = "Utworzono nowe drzewo o nazwie " + name;
             }
             else
             {
-                rtbDisplay.Text = "Nie można utowrzyć drzewa o pustej nazwie.";
+                rtbDisplay.Text = "Nie można utworzyć drzewa o pustej nazwie.";
             }
 
         }
@@ -39,9 +40,9 @@ namespace Zajecia_13_11_2026
         private void btDispTrees_Click(object sender, EventArgs e)
         {
             String text = "";
-            foreach(String name in MyTrees.Keys)
+            foreach(Drzewo tree in MyTrees)
             {
-                text += name + "\n" + MyTrees[name].giveInfo() + "\n";
+                text += tree.getName() + "\n" + tree.giveInfo() + "\n";
             }
             rtbDisplay.Text = text;
         }
@@ -53,6 +54,7 @@ namespace Zajecia_13_11_2026
         {
             Wezel myRoot = new Wezel(8);
             Wezel element1 = new Wezel(3);
+            Wezel element_last = new Wezel(13);
 
             Drzewo myTree = new Drzewo(myRoot);
             myTree.addBST(element1);
@@ -60,6 +62,8 @@ namespace Zajecia_13_11_2026
             myTree.addBST(7);
             myTree.addBST(2);
             myTree.addBST(12);
+            myTree.addBST(element_last);
+            myTree.rmBST(element_last);
 
             /*rtbDisplay.Text = myRoot.ToString() + "\nLeft child: " + myRoot.getLeftChild().getValue() + "\nRight child: " + myRoot.getRightChild().getValue() + 
                 "\nElements in tree: " + myTree.getNumElem();*/
