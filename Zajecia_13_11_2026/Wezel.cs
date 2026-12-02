@@ -53,6 +53,79 @@ namespace Zajecia_13_11_2026
             this.parent = wezel;
         }
 
+        public Boolean isRoot()
+        {
+            if(this.getParent() == null)
+            {
+                return true;
+            }
+            return false;
+        }
+
+        public Boolean isBranch()
+        {
+            if(!(this.isRoot()) && (this.hasLeftChild() || this.hasRightChild()))
+            {
+                return true;
+            }
+            return false;
+        }
+
+        public Boolean isLeaf()
+        {
+            if(!this.isRoot() && !this.hasLeftChild() && !this.hasRightChild())
+            {
+                return true;
+            }
+            return false;
+        }
+
+        public Boolean hasLeftChild()
+        {
+            if(this.getLeftChild() == null)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public Boolean hasRightChild()
+        {
+            if (this.getRightChild() == null)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public Boolean hasTwoChildren()
+        {
+            if(this.hasLeftChild() && this.hasRightChild())
+            {
+                return true;
+            }
+            return false;
+        }
+
+        public Boolean hasOneChild()
+        {
+            if (this.hasTwoChildren())
+            {
+                return false;
+            }
+            if (this.hasLeftChild() || this.hasRightChild())
+            {
+                return true;
+            }
+            return false;
+        }
+
+        // for consideration
+        /*public int findDepth()
+        {
+
+        }*/
+
         public override string ToString()
         {
             return "Value = " + this.value;

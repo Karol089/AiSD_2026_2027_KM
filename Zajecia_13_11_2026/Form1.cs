@@ -20,6 +20,16 @@ namespace Zajecia_13_11_2026
         {
             cbChooseTree.DataSource = Form1.MyTrees; // Nie działa, do dokończenia
             cbChooseTree.DisplayMember = "name";
+
+            // Utilities test
+            /*Wezel example = new Wezel(5);
+            example.setParent(new Wezel(6));
+            example.setLeftChild(new Wezel(7));
+            example.setRightChild(new Wezel(8));
+            rtbDisplay.Text = String.Format(
+                "IsRoot: {0}\nIsBranch: {1}\nIsLeaf: {2}\nHasLeftChild: {3}\nHasRightChild: {4}\n",
+                example.isRoot(), example.isBranch(), example.isLeaf(), example.hasLeftChild(), example.hasRightChild()
+            );*/
         }
 
         private void btAddTree_Click(object sender, EventArgs e)

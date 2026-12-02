@@ -90,23 +90,66 @@ namespace Zajecia_13_11_2026
             addBST(new Wezel(value));
         }
 
+
         public void rmBST(Wezel unwanted)
         {
-            if(unwanted.getLeftChild() == null)
+            if (unwanted.isRoot())
             {
-                if(unwanted.getRightChild() == null)
+                this.rmBSTRoot(unwanted); // not yet implemented
+            } else if(unwanted.isLeaf())
+            {
+                this.rmBSTChildFree(unwanted);
+            } else if (unwanted.hasOneChild())
+            {
+                this.rmBSTOneChild(unwanted); // not yet implemented
+            } else if (unwanted.hasTwoChildren())
+            {
+                this.rmBSTTwoChildren(unwanted); // not yet implemented
+            }
+            this.numElem--;
+        }
+
+        private void rmBSTRoot(Wezel unwanted) // to do
+        {
+
+        }
+
+        private void rmBSTChildFree(Wezel unwanted)
+        {
+            if (unwanted.getParent().getLeftChild() == unwanted)
+            {
+                unwanted.getParent().setLeftChild(null);
+                return;
+            }
+            unwanted.getParent().setRightChild(null);
+            unwanted.setParent(null);
+            this.numElem -= 1;
+            return;
+        }
+
+        private void rmBSTOneChild(Wezel unwanted) // to finish
+        {
+            if (unwanted.hasRightChild())
+            {
+                Wezel temp = unwanted.getRightChild();
+                while (temp.hasLeftChild())
                 {
-                    if(unwanted.getParent().getLeftChild() == unwanted)
-                    {
-                        unwanted.getParent().setLeftChild(null);
-                        return;
-                    }
-                    unwanted.getParent().setRightChild(null);
-                    unwanted.setParent(null);
-                    this.numElem -= 1;
-                    return;
+                    temp = temp.getLeftChild();
                 }
-            }          
+            } else
+            {
+                Wezel temp = unwanted.getLeftChild();
+                while (temp.hasRightChild())
+                {
+                    temp = temp.getRightChild();
+                }
+            }
+            
+        }
+
+        private void rmBSTTwoChildren(Wezel unwanted) // to do
+        {
+
         }
 
         public int[] toTab() // Do zrobienia: inOrder, postOrder
